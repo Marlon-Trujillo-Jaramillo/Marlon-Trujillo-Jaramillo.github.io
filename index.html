@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Full-stack developer (Flutter + Spring Boot). Event-driven systems with Kafka, DDD, PostgreSQL. Projects, experience and contact.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Marlon Trujillo — Software Developer">
+<meta property="og:description" content="Full-stack developer: Flutter + Spring Boot, event-driven systems with Kafka, DDD, PostgreSQL.">
+<meta property="og:type" content="website">
+<title>Marlon Trujillo — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Layout: single ink column; mono eyebrows label each band; teal "Aqua" accent, used once per element. */
+  :root{
+    --bg:#f6f7f8; --panel:#ffffff; --fg:#14181d; --muted:#5a6572; --faint:#8b96a3;
+    --line:#e2e6ea; --accent:#0c7b86; --accent-ink:#075961; --accent-soft:rgba(12,123,134,.10);
+    --good:#0f9d6c; --on-accent:#ffffff; --shadow:0 1px 2px rgba(16,24,39,.05),0 10px 30px -18px rgba(16,24,39,.28);
+    --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0c0f13; --panel:#141a21; --fg:#e8edf2; --muted:#9aa7b4; --faint:#6b7885;
+    --line:#232c36; --accent:#3bd0d6; --accent-ink:#8ff0f3; --accent-soft:rgba(59,208,214,.12);
+    --good:#45d99a; --on-accent:#06242a; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.7); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0c0f13; --panel:#141a21; --fg:#e8edf2; --muted:#9aa7b4; --faint:#6b7885;
+    --line:#232c36; --accent:#3bd0d6; --accent-ink:#8ff0f3; --accent-soft:rgba(59,208,214,.12);
+    --good:#45d99a; --on-accent:#06242a; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.7); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:960px;margin:0 auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+  a{color:inherit}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-ink);font-weight:500}
+  h1,h2,h3{text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.01em}
+  section{padding-block:clamp(40px,7vw,76px);border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.3rem,3.5vw,1.7rem)}
+  .sec-head .eyebrow{margin-left:auto}
+
+  /* theme toggle */
+  .toggle{position:fixed;z-index:20;
+    top:max(14px,env(safe-area-inset-top,0px));
+    right:max(14px,env(safe-area-inset-right,0px));
+    width:40px;height:40px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--fg);cursor:pointer;font-size:1rem;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center}
+  .toggle:hover{border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding-top:clamp(64px,12vw,120px);padding-bottom:clamp(36px,6vw,60px);border-top:0}
+  .hero h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.02;margin:.5rem 0 0}
+  .hero .lead{font-size:clamp(1.08rem,2.6vw,1.4rem);color:var(--muted);max-width:40ch;margin:1.1rem 0 0}
+  .hero .lead b{color:var(--fg);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+  .chip{font-family:var(--mono);font-size:.78rem;padding:5px 11px;border:1px solid var(--line);
+    border-radius:999px;color:var(--muted);background:var(--panel)}
+  .chip.key{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.8rem}
+  .btn{font-family:var(--mono);font-size:.84rem;font-weight:500;padding:10px 16px;border-radius:10px;
+    border:1px solid var(--line);background:var(--panel);text-decoration:none;display:inline-flex;
+    align-items:center;gap:8px;cursor:pointer;color:var(--fg)}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .copyn{font-family:var(--mono)}
+  .copied{color:var(--good)}
+
+  /* known-for grid */
+  .known{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .known > div{background:var(--panel);padding:20px 22px;min-width:0}
+  .known h3{font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+  .known .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  .known p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* projects */
+  .proj{display:flex;flex-direction:column;gap:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,30px);
+    box-shadow:var(--shadow)}
+  .card.feature{border-color:var(--accent)}
+  .card .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .card h3{font-size:clamp(1.2rem,3vw,1.5rem)}
+  .card .kind{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint)}
+  .card .when{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-left:auto}
+  .card .sub{color:var(--muted);margin:.4rem 0 0}
+  .card ul{margin:1rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .card li{position:relative;padding-left:20px;color:var(--fg);font-size:.95rem}
+  .card li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:2px;
+    background:var(--accent)}
+  .card li b{font-weight:600}
+  code{font-family:var(--mono);font-size:.9em;color:var(--accent-ink)}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.1rem}
+  .stack span{font-family:var(--mono);font-size:.73rem;color:var(--muted);border:1px solid var(--line);
+    padding:3px 9px;border-radius:7px}
+  .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:1.2rem;font-family:var(--mono);font-size:.82rem}
+  .links a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .links a:hover{border-bottom-color:var(--accent)}
+  .links a::after{content:" \2197";color:var(--faint)}
+  .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  .specs span{font-family:var(--mono);font-size:.72rem;color:var(--accent-ink);background:var(--accent-soft);
+    border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .arch{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:1.1rem;line-height:1.7}
+  .arch b{color:var(--fg);font-weight:600}
+  .card h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--faint);font-weight:600;margin:1.3rem 0 .2rem}
+
+  /* experience + two-col lists */
+  .xp{display:flex;flex-direction:column;gap:26px}
+  .xp .row{display:grid;grid-template-columns:200px 1fr;gap:24px}
+  .xp .when{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .xp h3{font-size:1.12rem}
+  .xp .role{color:var(--accent-ink);font-family:var(--mono);font-size:.82rem;margin-top:2px}
+  .xp ul{margin:.7rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  .xp li{position:relative;padding-left:18px;color:var(--muted);font-size:.93rem}
+  .xp li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+  .xp li b{color:var(--fg);font-weight:600}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .skills .grp h3{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:10px;font-weight:600}
+  .skills .grp p{margin:0;color:var(--fg);font-size:.95rem;line-height:1.9}
+
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .meta h3{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:12px}
+  .meta .item{margin-bottom:12px}
+  .meta .item b{display:block;font-weight:600}
+  .meta .item span{color:var(--muted);font-size:.88rem;font-family:var(--mono)}
+
+  /* contact */
+  .contact{text-align:center;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(1.6rem,5vw,2.4rem)}
+  .contact .mail{font-family:var(--mono);font-size:clamp(1rem,3vw,1.3rem);margin:1rem 0;
+    display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .contact .sel{user-select:all;color:var(--accent-ink)}
+  footer{padding-block:40px;text-align:center;color:var(--faint);font-family:var(--mono);font-size:.76rem;
+    border-top:1px solid var(--line)}
+  @media (max-width:640px){
+    .known,.skills,.meta{grid-template-columns:1fr}
+    .xp .row{grid-template-columns:1fr;gap:6px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(12px);animation:rise .6s ease forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+<style>html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<button class="toggle" id="themeBtn" aria-label="Cambiar tema">◐</button>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Full-Stack Developer · Medellín, Colombia</p>
+    <h1>Marlon<br>Trujillo</h1>
+    <p class="lead">I build cross-platform apps with <b>Flutter</b> and the <b>event-driven backends</b> behind them with <b>Java / Spring Boot</b>.</p>
+    <div class="chips">
+      <span class="chip key">Flutter</span>
+      <span class="chip key">Spring Boot</span>
+      <span class="chip key">Apache Kafka</span>
+      <span class="chip key">PostgreSQL</span>
+      <span class="chip key">DDD</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Marlon-Trujillo-Jaramillo" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/marlon-trujillo-5b661734a/" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="btn" id="copyBtn" type="button"><span class="copyn" id="copyTxt">tj.marlon0605@gmail.com</span></button>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>What I'm known for</h2><span class="eyebrow">01 — Strengths</span></div>
+    <div class="known">
+      <div class="reveal"><h3><span class="dot"></span>Event-driven systems</h3><p>Apache Kafka with the <b>transactional outbox</b> pattern, at-least-once delivery, idempotent consumers and dead-letter topics.</p></div>
+      <div class="reveal"><h3><span class="dot"></span>Domain-Driven Design</h3><p>Modular monolith split into bounded contexts, with Clean / Hexagonal layers enforced in CI by ArchUnit.</p></div>
+      <div class="reveal"><h3><span class="dot"></span>Multi-tenant data</h3><p>Strict tenant isolation with PostgreSQL <b>Row-Level Security</b> — no customer ever sees another's data.</p></div>
+      <div class="reveal"><h3><span class="dot"></span>Tests that prove it</h3><p>Integration tests against <b>real Postgres and Kafka</b> with Testcontainers; CI with CodeQL and secret scanning.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Selected projects</h2><span class="eyebrow">02 — Work</span></div>
+    <div class="proj">
+
+      <article class="card feature">
+        <div class="top"><span class="kind">Multi-tenant SaaS · Java</span><h3>Lavadero</h3><span class="when">2026 — present</span></div>
+        <p class="sub">A SaaS for car washes: customers book from their phone, employees run the daily agenda and checklists, owners manage branches, catalog, customer CRM, promotions, supply inventory, plans and reports.</p>
+        <div class="specs"><span>Multi-tenant</span><span>Event-driven</span><span>PostgreSQL RLS</span><span>25 Flyway migrations</span><span>CI green</span></div>
+        <p class="arch"><b>Structure</b> — Spring Boot 3 modular monolith: 5 DDD bounded contexts (tenants, identity, catalog, scheduling, inventory) plus shared <code>contracts</code> / <code>messaging</code> modules, each in <code>domain → application → infrastructure → interfaces</code>. Two Flutter apps (customer + owner) on a shared "Aqua" design-system package.</p>
+        <h4>Technical highlights</h4>
+        <ul>
+          <li><b>Event-driven core:</b> Apache Kafka with the <b>transactional outbox</b> pattern, at-least-once delivery, idempotent consumers and dead-letter topics — the outbox relay uses <code>SELECT … FOR UPDATE SKIP LOCKED</code> so multiple instances never double-publish; tested against real Kafka with Testcontainers.</li>
+          <li><b>Multi-tenant isolation</b> with PostgreSQL Row-Level Security, enforced at the database and proven by integration tests — no customer can ever read another's rows.</li>
+          <li><b>Architecture enforced by code:</b> ArchUnit tests fail the build if a layer or module boundary is crossed; Clean / Hexagonal layers, DDD aggregates and value objects.</li>
+          <li>JWT with rotating refresh tokens and reuse detection, rate limiting, Wompi payments with idempotent webhooks; CI with GitHub Actions, CodeQL and secret scanning.</li>
+        </ul>
+        <div class="stack"><span>Java 21</span><span>Spring Boot 3</span><span>Kafka</span><span>PostgreSQL (RLS)</span><span>Flyway</span><span>ArchUnit</span><span>Testcontainers</span><span>Flutter · Riverpod</span></div>
+        <div class="links"><a href="https://github.com/Marlon-Trujillo-Jaramillo/lavadero" target="_blank" rel="noopener">Source on GitHub</a></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="kind">Community app · live demo</span><h3>Dale Otra Vida</h3><span class="when">2026</span></div>
+        <p class="sub">A community app to donate, exchange, sell or lend things between neighbors in Medellín — Android, iOS and Web from one codebase.</p>
+        <div class="specs"><span>Serverpod + Flutter</span><span>Real-time chat</span><span>145 + 223 tests</span><span>Live</span></div>
+        <p class="arch"><b>Structure</b> — a Dart <b>Serverpod</b> backend (typed endpoints, PostgreSQL, migrations) and a Flutter client generated from the same protocol, deployed to the cloud with one command.</p>
+        <h4>Technical highlights</h4>
+        <ul>
+          <li>Real-time chat over <b>WebSockets</b>; concurrency-safe reservations with row-level locks; batched queries (no N+1) and targeted indexes.</li>
+          <li>Image pipeline: on-device compression, signed direct uploads to storage and client caching; locations rounded on the server for privacy.</li>
+          <li>Push notifications, responsive layouts, installable <b>PWA</b>; tests on both server and app, run in CI (timezone-pinned for Colombia).</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Dart</span><span>Serverpod</span><span>PostgreSQL</span><span>WebSockets</span><span>Firebase</span></div>
+        <div class="links"><a href="https://dale-otra-vida.serverpod.space" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Marlon-Trujillo-Jaramillo/dale-otra-vida" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="kind">Offline-first POS · Flutter</span><h3>OmniBiz</h3><span class="when">2024 — present</span></div>
+        <p class="sub">An offline-first point of sale, inventory and customer credit for corner stores and small shops. Everything runs on the device — no backend, no accounts, no internet.</p>
+        <div class="specs"><span>Offline-first</span><span>AES-256-GCM</span><span>Design system</span><span>195 tests</span></div>
+        <p class="arch"><b>Structure</b> — feature-first Clean Architecture (<code>domain → data → presentation</code> per feature), Riverpod 2 without code generation, go_router with route guards; no network calls at all.</p>
+        <h4>Technical highlights</h4>
+        <ul>
+          <li><b>Design system built from scratch:</b> design tokens as a Flutter <code>ThemeExtension</code> (one palette for light and dark, WCAG 2.1 contrast verified ≥ 4.5:1), an Outfit type scale with tabular figures, and atomic-design components (atoms + molecules) read through <code>context.colors</code> — no hard-coded colors in screens.</li>
+          <li><b>Encrypted storage:</b> a sembast database encrypted with AES-256-GCM, key in the Keychain / Keystore; PIN derived with PBKDF2 with progressive lockout, biometric unlock.</li>
+          <li><b>Portable encrypted backups</b> (<code>.omnibak</code>): key from a backup password (PBKDF2-HMAC-SHA256, 210k iterations), AES-256-GCM with the header as AAD, key derivation in an isolate; restore migrates old schemas in memory, then swaps all data in one transaction.</li>
+          <li><b>Correctness:</b> money is integer <b>cents</b> end to end (no float drift); checkout writes stock, sale and customer balance in a single transaction — no half-written sales.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Riverpod 2</span><span>go_router</span><span>sembast</span><span>AES-256-GCM / PBKDF2</span><span>local_auth</span><span>fl_chart</span></div>
+        <div class="links"><a href="https://github.com/Marlon-Trujillo-Jaramillo/omnibiz" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="kind">Open source · published</span><h3>shotlog-mcp</h3><span class="when">2026</span></div>
+        <p class="sub">An MCP server that lets AI assistants capture specific windows into a captioned evidence log — and even pull screenshots from other machines over SSH — then export a report.</p>
+        <div class="specs"><span>Python</span><span>PyPI + MCP Registry</span><span>Docker</span></div>
+        <p class="arch"><b>Structure</b> — a Model Context Protocol server exposing tools over stdio; packaged for <code>uvx</code>, with a Docker image verified on Linux.</p>
+        <h4>Technical highlights</h4>
+        <ul>
+          <li>Published on <b>PyPI</b>, the official <b>MCP Registry</b> and Glama; cross-platform (capture tools degrade gracefully off macOS), automated tests and CI.</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>Model Context Protocol</span><span>Docker</span><span>SSH</span></div>
+        <div class="links"><a href="https://github.com/Marlon-Trujillo-Jaramillo/shotlog-mcp" target="_blank" rel="noopener">Source</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Experience</h2><span class="eyebrow">03 — Where</span></div>
+    <div class="xp">
+      <div class="row">
+        <div><div class="when">May 2025 — present</div></div>
+        <div>
+          <h3>RapiCredit</h3><div class="role">Full-Stack Developer</div>
+          <ul>
+            <li>Work across the stack: <b>Flutter</b> apps for Android, iOS and Web, and <b>Spring Boot</b> backend services with message queues over <b>MySQL Server</b>.</li>
+            <li>Orchestrate new features end to end: design <b>data-migration processes</b> between tables and implement them on both backend and frontend.</li>
+            <li>Automated tests, code reviews and releases through CI/CD with analytics and crash reporting.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div><div class="when">Apr 2024 — present</div></div>
+        <div>
+          <h3>Freelance</h3><div class="role">Software Developer</div>
+          <ul>
+            <li>Build client solutions end to end: architecture, backend services and integrations, cross-platform apps, testing and deployment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Tech</h2><span class="eyebrow">04 — Toolkit</span></div>
+    <div class="skills">
+      <div class="grp"><h3>Backend & architecture</h3><p>Java 21 · Spring Boot 3 · Dart / Serverpod · REST · WebSockets · JWT · DDD · Clean / Hexagonal · Modular monolith · Event-driven (Kafka · outbox · DLT)</p></div>
+      <div class="grp"><h3>Mobile & frontend</h3><p>Flutter (Android, iOS, Web) · Dart · Riverpod · Design systems · Kotlin & Swift · PWA</p></div>
+      <div class="grp"><h3>Data</h3><p>PostgreSQL (Row-Level Security) · MySQL · Flyway · Firebase</p></div>
+      <div class="grp"><h3>Testing & delivery</h3><p>JUnit · ArchUnit · Testcontainers (Postgres & Kafka) · Flutter tests · GitHub Actions · CodeQL · Docker · Git</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Education & certifications</h2><span class="eyebrow">05 — Background</span></div>
+    <div class="meta">
+      <div>
+        <h3>Education</h3>
+        <div class="item"><b>Software Development Engineering</b><span>I.U. Pascual Bravo · 2026 — present</span></div>
+        <div class="item"><b>Software Development Technologist</b><span>I.U. Pascual Bravo · 2022 — 2026</span></div>
+        <div class="item"><b>Software Development Technician</b><span>Instituto Neten · 2021 — 2022</span></div>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <div class="item"><b>AWS Certified Developer – Associate</b><span>in progress</span></div>
+        <div class="item"><b>Microsoft (Coursera)</b><span>Full-Stack Foundations · C# · Web Dev · Blazor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <span class="eyebrow">06 — Get in touch</span>
+    <h2>Let's build something solid.</h2>
+    <div class="mail"><span class="sel" id="mail2">tj.marlon0605@gmail.com</span><button class="btn" id="copyBtn2" type="button">Copy</button></div>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="https://github.com/Marlon-Trujillo-Jaramillo" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/marlon-trujillo-5b661734a/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>Medellín, Colombia · +57 323 307 5596 · Built from scratch, no template.</footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('themeBtn');
+    function sysDark(){try{return matchMedia('(prefers-color-scheme:dark)').matches}catch(e){return false}}
+    var saved=null; try{saved=localStorage.getItem('mt-theme')}catch(e){}
+    if(saved){root.setAttribute('data-theme',saved);}
+    function cur(){return root.getAttribute('data-theme')|| (sysDark()?'dark':'light');}
+    btn.addEventListener('click',function(){
+      var next=cur()==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('mt-theme',next)}catch(e){}
+    });
+    var MAIL='tj.marlon0605@gmail.com';
+    function wire(id,label,restore){
+      var b=document.getElementById(id); if(!b)return;
+      b.addEventListener('click',function(){
+        var done=function(){var el=label?document.getElementById(label):b;var old=el.textContent;
+          el.textContent='Copied'; el.classList.add('copied');
+          setTimeout(function(){el.textContent=restore||old; el.classList.remove('copied')},1400);};
+        try{navigator.clipboard.writeText(MAIL).then(done,function(){sel()})}catch(e){sel()}
+        function sel(){try{var r=document.createRange();r.selectNodeContents(document.getElementById('mail2')||b);
+          var s=getSelection();s.removeAllRanges();s.addRange(r);}catch(e){} done();}
+      });
+    }
+    wire('copyBtn','copyTxt','tj.marlon0605@gmail.com');
+    wire('copyBtn2',null,'Copy');
+    // staged reveal
+    try{if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+      document.querySelectorAll('.reveal').forEach(function(el,i){el.style.animationDelay=(i*80)+'ms';});
+    }}catch(e){}
+  })();
+</script>
+</body>
+</html>
