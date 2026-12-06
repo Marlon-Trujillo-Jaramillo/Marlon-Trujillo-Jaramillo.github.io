@@ -341,7 +341,7 @@
             <figure><img src="assets/dale-desktop.jpg" alt="Dale Otra Vida sign-in screen on desktop" style="width:min(440px,78vw);border-radius:12px" loading="lazy" data-i18n-attr="alt:do_a2"><figcaption data-i18n="do_c2">Also on desktop</figcaption></figure>
           </div>
         </div>
-        <div class="try"><a class="btn primary" href="https://dale-otra-vida.serverpod.space" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a class="btn" href="https://dale-otra-vida.serverpod.space" target="_blank" rel="noopener">App</a><a class="btn" href="https://github.com/Marlon-Trujillo-Jaramillo/dale-otra-vida" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+        <div class="try"><a class="btn primary" href="https://dale-otra-vida.onrender.com" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a class="btn" href="https://dale-otra-vida.onrender.com" target="_blank" rel="noopener">App</a><a class="btn" href="https://github.com/Marlon-Trujillo-Jaramillo/dale-otra-vida" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
         <p class="who" style="color:var(--faint)" data-i18n="do_note">On the sign-in screen, tap "Explorar la demo": a read-only account in an isolated demo world with real CC0 photos. Nothing you do there is saved.</p>
       </article>
 
@@ -414,7 +414,7 @@
         <div class="top"><span class="kind" data-i18n="do2_kind">Community app · live demo</span><h3>Dale Otra Vida</h3><span class="when">2026</span></div>
         <p class="sub" data-i18n="do2_sub">A community app to donate, exchange, sell or lend things between neighbors in Medellín — Android, iOS and Web from one codebase.</p>
         <div class="specs"><span>Serverpod + Flutter</span><span data-i18n="sp_chat">Real-time chat</span><span data-i18n="sp_tests1">145 + 223 tests</span><span data-i18n="sp_ro">Read-only demo</span><span data-i18n="sp_live">Live</span></div>
-        <p class="arch" data-i18n="do2_arch"><b>Structure</b> — a Dart <b>Serverpod</b> backend (typed endpoints, PostgreSQL, migrations) and a Flutter client generated from the same protocol, deployed to the cloud with one command.</p>
+        <p class="arch" data-i18n="do2_arch"><b>Structure</b> — a Dart <b>Serverpod</b> backend (typed endpoints, PostgreSQL, migrations) and a Flutter client generated from the same protocol. Hosted for free: the API as a Docker service on Render, the web app as a Render static site and the data on Neon PostgreSQL, all from one <code>render.yaml</code>.</p>
         <h4 data-i18n="h_tech">Technical highlights</h4>
         <ul>
           <li data-i18n="do2_l1">Real-time chat over <b>WebSockets</b>; concurrency-safe reservations with row-level locks; batched queries (no N+1) and targeted indexes.</li>
@@ -423,7 +423,7 @@
           <li data-i18n="do2_l4">Push notifications, responsive layouts, installable <b>PWA</b>; tests on both server and app, run in CI (timezone-pinned for Colombia).</li>
         </ul>
         <div class="stack"><span>Flutter</span><span>Dart</span><span>Serverpod</span><span>PostgreSQL</span><span>WebSockets</span><span>Firebase</span></div>
-        <div class="links"><a href="https://dale-otra-vida.serverpod.space" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a href="https://dale-otra-vida.serverpod.space" target="_blank" rel="noopener">App</a><a href="https://github.com/Marlon-Trujillo-Jaramillo/dale-otra-vida" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+        <div class="links"><a href="https://dale-otra-vida.onrender.com" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a href="https://dale-otra-vida.onrender.com" target="_blank" rel="noopener">App</a><a href="https://github.com/Marlon-Trujillo-Jaramillo/dale-otra-vida" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
       </article>
 
       <article class="card">
@@ -678,7 +678,7 @@
  "sp_tests1": "145 + 223 pruebas",
  "sp_ro": "Demo de solo lectura",
  "sp_live": "En vivo",
- "do2_arch": "<b>Estructura<\/b> — un backend en Dart con <b>Serverpod<\/b> (endpoints tipados, PostgreSQL, migraciones) y un cliente Flutter generado desde el mismo protocolo, desplegado en la nube con un solo comando.",
+ "do2_arch": "<b>Estructura<\/b> — un backend en Dart con <b>Serverpod<\/b> (endpoints tipados, PostgreSQL, migraciones) y un cliente Flutter generado desde el mismo protocolo. Alojado gratis: la API como servicio Docker en Render, la web como sitio estático de Render y los datos en Neon PostgreSQL, todo desde un solo <code>render.yaml<\/code>.",
  "do2_l1": "Chat en tiempo real sobre <b>WebSockets<\/b>; reservas seguras ante concurrencia con bloqueos a nivel de fila; consultas por lotes (sin N+1) e índices específicos.",
  "do2_l2": "Pipeline de imágenes: compresión en el dispositivo, cargas directas firmadas al almacenamiento y caché en el cliente; ubicaciones redondeadas en el servidor por privacidad.",
  "do2_l3": "<b>Cuenta demo de solo lectura:<\/b> el propio servidor rechaza toda escritura de ese usuario y el mundo demo está aislado de los datos reales, así que el botón público \"Explorar la demo\" es seguro. <b>Reportar y bloquear<\/b> se aplican en el servidor, no solo se ocultan en el cliente; el feed ya no espera el permiso de ubicación.",
