@@ -284,7 +284,7 @@
       </article>
 
       <article class="card">
-        <div class="top"><span class="kind" data-i18n="lv_kind">SaaS for car washes</span><h3>Lavadero</h3></div>
+        <div class="top"><span class="kind" data-i18n="lv_kind">SaaS for car washes and barbershops</span><h3>Lavadero</h3></div>
         <p class="sub" data-i18n="lv_sub">Runs a car wash end to end: customers book from their phone, employees follow the day's agenda, and the owner sees revenue, customers, supplies and promotions across branches.</p>
         <p class="who" data-i18n="lv_who">For: car wash owners, branch admins, employees and their customers · web panel + mobile app</p>
         <div class="grid">
@@ -300,8 +300,8 @@
             <figure><img src="assets/lavadero-reportes.jpg" alt="Reports for the last 7 days with revenue and top services" width="1280" height="800" loading="lazy" data-i18n-attr="alt:lv_a3"><figcaption data-i18n="lv_c3">Reports</figcaption></figure>
           </div>
         </div>
-        <div class="try"><a class="btn primary" href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a class="btn" href="https://marlon-trujillo-jaramillo.github.io/lavadero-site/" target="_blank" rel="noopener">Landing</a><a class="btn" href="https://github.com/Marlon-Trujillo-Jaramillo/lavadero" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
-        <p class="who" style="color:var(--faint)" data-i18n="lv_note">The demo runs on sample data that regenerates itself relative to today's date. The server sleeps when idle: the first login can take about 30 seconds.</p>
+        <div class="try"><a class="btn primary" href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a class="btn" href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/barberia/" target="_blank" rel="noopener" data-i18n="barber_demo">Barbershop demo</a><a class="btn" href="https://marlon-trujillo-jaramillo.github.io/navaja-site/" target="_blank" rel="noopener">Navaja</a><a class="btn" href="https://marlon-trujillo-jaramillo.github.io/lavadero-site/" target="_blank" rel="noopener">Landing</a><a class="btn" href="https://github.com/Marlon-Trujillo-Jaramillo/lavadero" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+        <p class="who" style="color:var(--faint)" data-i18n="lv_note">The demo runs on sample data that regenerates itself relative to today's date. The server sleeps when idle: the first login can take about 30 seconds. The same platform runs barbershops as <b>Navaja</b>, with its own dark theme and no vehicles: sign in to the barbershop demo with <code>demo@barberia.app</code> · <code>BarberiaDemo2026</code>.</p>
       </article>
 
       <article class="card">
@@ -372,7 +372,7 @@
           <div><b data-i18n="lv2_d2h">Transactional outbox instead of publishing to Kafka directly</b><span data-i18n="lv2_d2s">Avoids the dual-write problem: an event exists if and only if the booking committed, and a failure in inventory can't block completing a wash.</span></div>
           <div><b data-i18n="lv2_d3h">Customer segments computed in SQL</b><span data-i18n="lv2_d3s">"At risk" depends on each customer's own visit rhythm; doing it in one query lets the database filter, count and paginate by segment.</span></div>
         </div>
-        <div class="links"><a href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a href="https://marlon-trujillo-jaramillo.github.io/lavadero-site/" target="_blank" rel="noopener">Landing</a><a href="https://github.com/Marlon-Trujillo-Jaramillo/lavadero" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+        <div class="links"><a href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/" target="_blank" rel="noopener" data-i18n="view_demo">View demo</a><a href="https://marlon-trujillo-jaramillo.github.io/lavadero-demo/barberia/" target="_blank" rel="noopener" data-i18n="barber_demo">Barbershop demo</a><a href="https://marlon-trujillo-jaramillo.github.io/navaja-site/" target="_blank" rel="noopener">Navaja</a><a href="https://marlon-trujillo-jaramillo.github.io/lavadero-site/" target="_blank" rel="noopener">Landing</a><a href="https://github.com/Marlon-Trujillo-Jaramillo/lavadero" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
       </article>
 
       <article class="card">
@@ -549,9 +549,10 @@
  "ob_a5": "Carrito con una barra para deshacer tras quitar un producto",
  "ob_c5": "Quitar con deshacer",
  "view_demo": "Ver demo",
+ "barber_demo": "Demo de barbería",
  "code": "Código",
  "ob_note": "La demo funciona con datos de ejemplo, no con ventas reales. Accesibilidad: contraste WCAG 2.2, etiquetas para lectores de pantalla, movimiento reducido y texto grande.",
- "lv_kind": "SaaS para lavaderos de carros",
+ "lv_kind": "SaaS para lavaderos y barberías",
  "lv_sub": "Gestiona un lavadero de principio a fin: los clientes reservan desde el celular, los empleados siguen la agenda del día y el dueño ve ingresos, clientes, insumos y promociones en todas sus sedes.",
  "lv_who": "Para: dueños de lavaderos, administradores de sede, empleados y sus clientes · panel web + app móvil",
  "lv_s1": "<b>El cliente reserva<\/b> un servicio, elige hora y vehículo, y ve el precio final con la promoción aplicada, si la hay.",
@@ -565,7 +566,7 @@
  "lv_c2": "Agenda diaria",
  "lv_a3": "Reportes de los últimos 7 días con ingresos y servicios más vendidos",
  "lv_c3": "Reportes",
- "lv_note": "La demo usa datos de ejemplo que se regeneran según la fecha de hoy. El servidor se duerme cuando no se usa: el primer inicio de sesión puede tardar unos 30 segundos.",
+ "lv_note": "La demo usa datos de ejemplo que se regeneran según la fecha de hoy. El servidor se duerme cuando no se usa: el primer inicio de sesión puede tardar unos 30 segundos. La misma plataforma atiende barberías como <b>Navaja<\/b>, con su propio tema oscuro y sin vehículos: entra a la demo de barbería con <code>demo@barberia.app<\/code> · <code>BarberiaDemo2026<\/code>.",
  "do_kind": "App comunitaria",
  "do_sub": "Dale una segunda vida a lo que ya no usas: dónalo, intercámbialo, véndelo o préstalo a tus vecinos, y ponte de acuerdo por chat en tiempo real.",
  "do_who": "Para: vecinos de Medellín · Android, iOS y web",
